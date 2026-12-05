@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>Oynatılıyor — complay</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="player.css">
+<script defer src="optimized/config.js"></script>
+<script defer src="player.js"></script>
+
+<script>
+(function(){
+  var KEY="complay-auth";
+  try{ if(sessionStorage.getItem(KEY)==="1") return; }catch(e){}
+  var PASS="gizli123";
+  var box=document.createElement("div");
+  box.id="gate";
+  box.innerHTML='<div class="gate-card"><h1>complay</h1><p>Bu alan yalnızca davetliler içindir.</p><input type="password" id="gate-pw" placeholder="Şifre" autocomplete="current-password"><button id="gate-go">Giriş</button><div id="gate-err" hidden>Şifre yanlış</div></div>';
+  document.addEventListener("DOMContentLoaded",function(){
+    document.body.prepend(box);
+    function ok(){ try{sessionStorage.setItem(KEY,"1");}catch(e){} box.remove(); }
+    function go(){ if(document.getElementById("gate-pw").value===PASS) ok(); else document.getElementById("gate-err").hidden=false; }
+    document.getElementById("gate-go").addEventListener("click",go);
+    document.getElementById("gate-pw").addEventListener("keydown",function(e){if(e.key==="Enter")go();});
+    document.getElementById("gate-pw").focus();
+  });
+})();
+</script>
+<style>
+#gate{position:fixed;inset:0;z-index:9999;background:#0b0d12;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
+.gate-card{background:#141822;border:1px solid #232a3a;border-radius:14px;padding:28px 24px;width:min(340px,90vw);text-align:center}
+.gate-card h1{margin:0 0 6px;color:#7c5cff;font-size:22px;letter-spacing:.04em}
+.gate-card p{margin:0 0 16px;color:#8b93a7;font-size:13px}
+.gate-card input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid #2a3348;background:#0e1220;color:#e8ecf5;font-size:15px;margin-bottom:10px;outline:none}
+.gate-card input:focus{border-color:#7c5cff}
+.gate-card button{width:100%;padding:10px;border:0;border-radius:8px;background:#7c5cff;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.gate-card button:hover{background:#6a4be6}
+#gate-err{color:#ff6b6b;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="index.html" id="back"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg><span>Kütüphane</span></a>
+  <span class="bar-divider" aria-hidden="true"></span>
+  <div class="who"><img id="cover" alt="" hidden><div class="title"><h1 id="name">Oyun yükleniyor…</h1><span id="plat" hidden>PC</span></div></div>
+  <div class="acts">
+    <button class="power-trigger" id="power" aria-expanded="false" aria-controls="power-panel" title="Oyun içi güç ve ısı ayarları"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 4c1 10-5 17-12 13C1 13 6 4 20 4Z"/><path d="m5 21 9-11"/></svg><span id="power-label">Oyun profili</span><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
+    <button class="icon-btn" id="pause-game" title="Oyunu duraklat" aria-label="Oyunu duraklat" disabled hidden><span id="pause-symbol" aria-hidden="true">Ⅱ</span></button>
+    <button class="icon-btn" id="reload" title="Oyunu yeniden başlat" aria-label="Oyunu yeniden başlat"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg></button>
+    <button class="icon-btn" id="fs" title="Tam ekran" aria-label="Tam ekran"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m8-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  </div>
+</header>
+<aside class="power-panel" id="power-panel" aria-label="Oyun içi güç ve ısı ayarları" hidden>
+  <div class="panel-head"><div><span class="eyebrow">OYUN MOTORU AYARLARI</span><h2>Güç ve ısı</h2></div><button id="power-close" class="close" aria-label="Ayarları kapat">×</button></div>
+  <p class="panel-intro" id="power-intro">Serin profili destekleyen oyunlarda daha az kare ve daha düşük çözünürlükle işlemci / GPU yükünü azaltır.</p>
+  <div id="power-supported" hidden>
+    <fieldset class="profiles"><legend class="sr-only">Oyun içi güç profili</legend>
+      <label class="profile-option"><input type="radio" name="power-profile" value="cool" checked><span class="option-copy"><b>Serin <small>ÖNERİLEN</small></b><span>30 FPS hedefi · en fazla 480p</span></span><span class="radio-mark" aria-hidden="true"></span></label>
+      <label class="profile-option"><input type="radio" name="power-profile" value="balanced"><span class="option-copy"><b>Dengeli</b><span>60 FPS hedefi · en fazla 720p</span></span><span class="radio-mark" aria-hidden="true"></span></label>
+      <label class="profile-option"><input type="radio" name="power-profile" value="native"><span class="option-copy"><b>Sınırsız</b><span>Ekran çözünürlüğü · daha fazla yük</span></span><span class="radio-mark" aria-hidden="true"></span></label>
+    </fieldset>
+    <div class="engine-status" id="engine-status">Motorun başlaması bekleniyor…</div>
+    <div class="readings"><div><span>Ölçülen motor FPS'i</span><strong id="measured-fps">—</strong></div><div><span>Gerçek çizim boyutu</span><strong id="render-size">—</strong></div></div>
+    <ul class="features"><li><span aria-hidden="true">✓</span><span id="aa-status">MSAA kapatılacak</span></li><li><span aria-hidden="true">✓</span>Sekme arka planda duraklatılır</li><li><span aria-hidden="true">✓</span>Ayarlar oyun yeniden yüklenmeden değişir</li></ul>
+    <p class="panel-foot">30 FPS bir hedeftir, garanti değildir. FPS motor döngüsünden ölçülür; sıcaklık sensörü okunmaz. Sınırsız profil ısınmayı artırabilir.</p>
+  </div>
+  <div class="unsupported" id="power-unsupported" hidden><p>Bu oyuna motor düzeyinde serin profil henüz eklenmedi. Katalogdaki hafif mod oyunun grafik ayarlarını değiştirmez.</p><a href="index.html?power=1">Serin profilli PC oyunlarını göster <span aria-hidden="true">↗</span></a></div>
+</aside>
+<main class="stage" id="stage">
+  <iframe class="game" id="frame" title="Oyun" allowfullscreen allow="fullscreen; gamepad; autoplay; clipboard-write; keyboard-map; accelerometer; gyroscope; web-share; storage-access" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-storage-access-by-user-activation allow-orientation-lock allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <div class="veil" id="veil"><div><span class="load-icon" aria-hidden="true">c<span>↗</span></span><h2 id="veil-name">Oyun yükleniyor…</h2><p>Kaynak hazırlanıyor. İlk açılışta dosya boyutuna göre biraz sürebilir.</p></div></div>
+  <div class="nope" id="nope" hidden><div><span class="error-icon" aria-hidden="true">!</span><h2 id="nope-title">Oyun yüklenemedi</h2><p id="nope-why">Oyun kaynağı şu anda yanıt vermiyor.</p><div class="error-actions"><button id="try-again">Tekrar dene</button><a href="index.html">Kütüphaneye dön</a></div></div></div>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
