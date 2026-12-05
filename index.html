@@ -21,7 +21,7 @@
   var PASS="playcom25";
   var box=document.createElement("div");
   box.id="gate";
-  box.innerHTML='<div class="gate-card"><h1>playcom</h1><p>Bu alan yalnızca davetliler içindir.</p><input type="password" id="gate-pw" placeholder="Şifre" autocomplete="current-password"><button id="gate-go">Giriş</button><div id="gate-err" hidden>Şifre yanlış</div></div>';
+  box.innerHTML='<div class="gate-card"><h1>playcom</h1><p>Bu alan yalnızca davetliler içindir.</p><input type="text" id="gate-pw" placeholder="Şifre (görünür)" autocomplete="off" spellcheck="false"><button id="gate-go">Giriş</button><div id="gate-err" hidden>Şifre yanlış</div></div>';
   document.addEventListener("DOMContentLoaded",function(){
     document.body.prepend(box);
     function ok(){ try{sessionStorage.setItem(KEY,"1");}catch(e){} box.remove(); }
@@ -88,6 +88,10 @@
     <div class="power-spec"><strong>480<small>p</small></strong><span>çizim üst sınırı</span></div>
     <button class="power-filter" id="power-filter" type="button" aria-pressed="false"><span id="power-filter-label">5 oyunu göster</span> <span aria-hidden="true">→</span></button>
   </section>
+  <div class="recent" id="recent" hidden>
+    <h2>Son oynananlar</h2>
+    <div class="recent-row" id="recent-row"></div>
+  </div>
   <div class="catalog-meta"><p class="meta" id="count"></p><span class="active-power" id="active-power" hidden><i></i> Serin profil destekli <button id="clear-power" aria-label="Serin profil filtresini kaldır">×</button></span></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>

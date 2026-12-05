@@ -96,7 +96,7 @@ main{padding:6px clamp(14px,3vw,28px) 60px}
 }
 .card:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* giriş animasyonu yalnızca güçlü cihazda */
-html:not(.lite) .card{animation:pop .3s ease both}
+/* kart animasyonu kaldırıldı — ısı */
 @keyframes pop{from{opacity:0}to{opacity:1}}
 html:not(.lite) .card:hover,html:not(.lite) .card:focus-visible{
   border-color:#3b4460;
@@ -105,8 +105,7 @@ html:not(.lite) .card:hover,html:not(.lite) .card:focus-visible{
 html.lite .card:hover{border-color:#3b4460}
 .shot{position:relative;aspect-ratio:3/4;background:#12151f;overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
-html:not(.lite) .shot img{transition:transform .3s ease}
-html:not(.lite) .card:hover .shot img{transform:scale(1.04)}
+/* hover scale kaldırıldı — ısı */
 .shot .noimg{
   position:absolute;inset:0;display:grid;place-items:center;
   font-weight:800;font-size:26px;color:#3b4460;letter-spacing:.05em;
@@ -163,7 +162,7 @@ footer .dim{color:var(--dim2);font-size:12.5px;margin-top:5px}
   background:var(--bg2);border:1px solid var(--line);border-radius:20px;position:relative;
   box-shadow:0 24px 64px #000c;
 }
-html:not(.lite) .sheet{animation:rise .25s cubic-bezier(.2,.9,.3,1.1)}
+/* sheet animasyonu kaldırıldı — ısı */
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .x{
   position:absolute;top:12px;right:12px;z-index:5;width:36px;height:36px;border-radius:50%;
@@ -189,7 +188,7 @@ html:not(.lite) .sheet{animation:rise .25s cubic-bezier(.2,.9,.3,1.1)}
   background:linear-gradient(135deg,var(--acc),#5a3de0);color:#fff;
   transition:.15s;
 }
-html:not(.lite) .cta:hover{transform:translateY(-2px)}
+/* cta hover kaldırıldı */
 .sheet-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .sheet-tags span{
   font-size:11.5px;font-weight:700;text-transform:capitalize;
@@ -254,3 +253,14 @@ html.lite *,html.lite *::before,html.lite *::after{
   .power-banner-copy p{font-size:11px;margin-top:7px}
   .power-filter{grid-column:2;margin:0;justify-self:start;white-space:nowrap}
 }
+
+
+/* ---------- Son oynananlar ---------- */
+.recent{margin:0 0 18px}
+.recent h2{font-size:12px;font-weight:650;color:#8b93a7;letter-spacing:.04em;margin:0 0 10px;text-transform:uppercase}
+.recent-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.recent-card{flex:0 0 92px;background:#12151d;border:1px solid #1e2430;border-radius:10px;padding:6px;cursor:pointer;color:inherit;font:inherit;text-align:left;transition:border-color .15s}
+.recent-card:hover{border-color:#7c5cff66}
+.recent-card img,.recent-card .noimg{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block;background:#1a1f2b}
+.recent-card .noimg{display:grid;place-items:center;font-size:18px;font-weight:700;color:#5a647a;aspect-ratio:3/4}
+.recent-name{display:block;font-size:10px;color:#aab2c5;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

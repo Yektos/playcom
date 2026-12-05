@@ -17,7 +17,7 @@
   var PASS="playcom25";
   var box=document.createElement("div");
   box.id="gate";
-  box.innerHTML='<div class="gate-card"><h1>playcom</h1><p>Bu alan yalnızca davetliler içindir.</p><input type="password" id="gate-pw" placeholder="Şifre" autocomplete="current-password"><button id="gate-go">Giriş</button><div id="gate-err" hidden>Şifre yanlış</div></div>';
+  box.innerHTML='<div class="gate-card"><h1>playcom</h1><p>Bu alan yalnızca davetliler içindir.</p><input type="text" id="gate-pw" placeholder="Şifre (görünür)" autocomplete="off" spellcheck="false"><button id="gate-go">Giriş</button><div id="gate-err" hidden>Şifre yanlış</div></div>';
   document.addEventListener("DOMContentLoaded",function(){
     document.body.prepend(box);
     function ok(){ try{sessionStorage.setItem(KEY,"1");}catch(e){} box.remove(); }

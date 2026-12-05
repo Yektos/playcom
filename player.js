@@ -92,6 +92,12 @@
       clearTimeout(timeout);frame.classList.add("on");$("veil").hidden=true;
       if(adapter) tell("profile",{profile:current.profile});
       if(sized) applySizeProfile(current.profile);
+      try {
+        const key="playcom-recent";
+        let arr=JSON.parse(localStorage.getItem(key)||"[]");
+        arr=arr.filter(s=>s!==slug); arr.unshift(slug);
+        localStorage.setItem(key,JSON.stringify(arr.slice(0,12)));
+      } catch(_){}
     };
     let finalSrc = resolveGameSrc(src);
     frame.src = finalSrc;

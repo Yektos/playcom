@@ -19,7 +19,8 @@ const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,
 
 /* hafif modda daha küçük kapaklar */
 function coverSrc(url){
-  if (!isLite() || !url) return url;
+  if (!url) return url;
+  /* HD 5500 ısınmasın: kapaklar her zaman küçük variant */
   url = url.replace(/t_cover_big/g, "t_thumb");
   url = url.replace(/library_600x900(_2x)?\.jpg/g, "header.jpg");
   return url;
@@ -194,6 +195,25 @@ $("#reset").addEventListener("click", () => {
   render();
 });
 
+/* ---------- son oynananlar ---------- */
+function renderRecent(){
+  let arr=[];
+  try{arr=JSON.parse(localStorage.getItem("playcom-recent")||"[]");}catch(_){}
+  const box=$("#recent"), row=$("#recent-row");
+  if(!box||!row) return;
+  const items=arr.map(s=>GAMES.find(g=>g.s===s)).filter(Boolean).slice(0,8);
+  if(!items.length){box.hidden=true;return;}
+  box.hidden=false;
+  row.innerHTML=items.map(g=>`
+    <button class="recent-card" data-s="${esc(g.s)}" type="button">
+      ${g.c?`<img src="${esc(coverSrc(g.c))}" alt="" loading="lazy" decoding="async">`:`<span class="noimg">${esc((g.n||"?").slice(0,2).toUpperCase())}</span>`}
+      <span class="recent-name">${esc(g.n)}</span>
+    </button>`).join("");
+  row.querySelectorAll(".recent-card").forEach(el=>el.addEventListener("click",()=>{
+    location.href=PLAY(el.dataset.s);
+  }));
+}
+
 /* ---------- motor profili filtresi ---------- */
 function setPowerFilter(on){
   state.power=on; state.q=""; state.plat=""; state.tag=""; state.shown=pageSize();
@@ -218,6 +238,7 @@ fetch("games.json")
     TAGS = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
     $("#tag-chips").innerHTML = TAGS.map(([t,n]) =>
       `<button class="chip" data-tag="${esc(t)}" title="${n} oyun">${esc(t.replace(/-/g," "))}</button>`).join("");
+    renderRecent();
     render();
   })
   .catch(err => {
