@@ -118,11 +118,9 @@ async function openSheet(slug){
   if (g.rn) stats.push(`<b style="color:#ffc857">★ ${g.r.toFixed(1)}</b> <span>(${g.rn} oy)</span>`);
   stats.push(`<span>${esc(PLAT[g.o]||g.o||"")}</span>`);
   if (g.k && g.o==="console") stats.push(`<span>${esc(K[g.k]||g.k)}</span>`);
-  if (POWER_GAMES[g.s]) {
-    const pt = POWER_GAMES[g.s].passthrough;
-    stats.push(pt
-      ? `<span class="sheet-power">★ İlk paket · Serin profil 40–50 FPS · 480–720p</span>`
-      : `<span class="sheet-power">✓ Oyun içi serin profil · 40–50 FPS · 480–720p</span>`);
+  stats.push(`<span class="sheet-power">✓ Serin profil · 40–50 FPS · 480–720p çizim alanı</span>`);
+  if (POWER_GAMES[g.s] && !POWER_GAMES[g.s].passthrough) {
+    stats.push(`<span class="sheet-power">⚙ Motor FPS kilidi destekli</span>`);
   }
   if (g.p) stats.push(`<span><b>${g.p.toLocaleString("tr-TR")}</b> popülerlik</span>`);
   $("#sheet-stats").innerHTML = stats.join("");
