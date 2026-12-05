@@ -18,7 +18,7 @@
 (function(){
   var KEY="playcom-auth";
   try{ if(sessionStorage.getItem(KEY)==="1") return; }catch(e){}
-  var PASS="playcom25";
+  var PASS="palycom25";
   var box=document.createElement("div");
   box.id="gate";
   box.innerHTML='<div class="gate-card"><h1>playcom</h1><p>Bu alan yalnızca davetliler içindir.</p><input type="password" id="gate-pw" placeholder="Şifre" autocomplete="current-password"><button id="gate-go">Giriş</button><div id="gate-err" hidden>Şifre yanlış</div></div>';
@@ -83,7 +83,7 @@
 <main>
   <section class="power-banner" aria-label="PC oyunları için oyun içi serin profil">
     <span class="power-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4c1 10-5 17-12 13C1 13 6 4 20 4Z"/><path d="m5 21 9-11"/></svg></span>
-    <div class="power-banner-copy"><span class="power-kicker">OYUN İÇİ OPTİMİZASYON <span>İLK PAKET</span></span><h1>Eski cihazlara biraz nefes.</h1><p>4 PC oyununda gerçek çözünürlük ve FPS kontrolü + Need for Speed Most Wanted Online. Menüye değil, oyun motoruna uygulanan ayarlar.</p></div>
+    <div class="power-banner-copy"><span class="power-kicker">OYUN İÇİ OPTİMİZASYON <span>İLK PAKET</span></span><h1>Eski cihazlara biraz nefes.</h1><p>4 PC oyununda gerçek çözünürlük ve FPS kontrolü. Need for Speed Most Wanted Online'da Serin profil çizim alanını 480p'ye düşürür — menüye değil, oyunun çizimine uygulanan ayarlar.</p></div>
     <div class="power-spec"><strong>30 <small>FPS</small></strong><span>kare hızı hedefi</span></div>
     <div class="power-spec"><strong>480<small>p</small></strong><span>çizim üst sınırı</span></div>
     <button class="power-filter" id="power-filter" type="button" aria-pressed="false"><span id="power-filter-label">5 oyunu göster</span> <span aria-hidden="true">→</span></button>

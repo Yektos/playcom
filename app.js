@@ -125,7 +125,7 @@ async function openSheet(slug){
   if (POWER_GAMES[g.s]) {
     const pt = POWER_GAMES[g.s].passthrough;
     stats.push(pt
-      ? `<span class="sheet-power">★ İlk paket · motor profili bu oyunda sınırlı</span>`
+      ? `<span class="sheet-power">★ İlk paket · Serin profil çizim alanını 480p'ye düşürür</span>`
       : `<span class="sheet-power">✓ Oyun içi serin profil · 30 FPS / 480p hedefi</span>`);
   }
   if (g.p) stats.push(`<span><b>${g.p.toLocaleString("tr-TR")}</b> popülerlik</span>`);

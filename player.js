@@ -9,21 +9,46 @@
   if (!slug) slug = new URLSearchParams(location.search).get("s") || "";
   const entry = powerConfig.games[slug];
   const adapter = entry && !entry.passthrough ? entry : null;
+  const sized = !!(entry && entry.passthrough);
   const listed = !!entry;
+  const canPower = !!(adapter || sized);
   const PLAT = {web:"Web",pc:"PC",console:"Konsol",fan:"Fan"};
   const frame = $("frame");
   let src = null, current = {ready:false,paused:false,profile:"cool"}, timeout = null, toastTimer = null;
   try {const saved=localStorage.getItem(powerConfig.storageKey);if(profiles[saved])current.profile=saved;} catch(_){}
-  $("power-supported").hidden = !adapter;
-  $("power-unsupported").hidden = !!adapter;
-  if (!adapter && listed && entry.passthrough) {
-    $("power-unsupported").querySelector("p").textContent = `${entry.name} ilk pakete dahil, ancak motor profili bu oyunda uzaktan uygulanamıyor (Unity olmayan özel motor). Serin profil destekli Unity oyunları rozetli.`;
+  $("power-supported").hidden = !canPower;
+  $("power-unsupported").hidden = !!canPower;
+  if (sized) {
+    $("power-intro").textContent = "Bu oyunun motoru uzaktan kilitlenemez. Serin profil çizim alanını 480p'ye düşürür — GPU yükü ve ısınma gerçekten azalır.";
+    $("pause-game").hidden = true;
+    $("engine-status").textContent = "Çizim alanı profili hazır";
+  } else {
+    $("pause-game").hidden = !adapter;
   }
-  $("pause-game").hidden = !adapter;
-  $("power").classList.toggle("available",!!adapter);
-  $("power-label").textContent = adapter ? `${profiles[current.profile].name} · hazırlanıyor` : "Profil bilgisi";
+  $("power").classList.toggle("available",canPower);
+  $("power-label").textContent = canPower ? `${profiles[current.profile].name} · hazırlanıyor` : "Profil bilgisi";
   if (adapter) $("power-intro").textContent = "Bu ayarlar menüyü değil, oyunun gerçek çizim çözünürlüğünü ve motor döngüsünü değiştirir. Tercihin bu PC oyunlarında hatırlanır.";
   syncRadios();
+
+  function applySizeProfile(profile) {
+    const p = profiles[profile];
+    if (!p || !frame) return;
+    if (!p.height) {
+      frame.style.width = "100%"; frame.style.height = "100%";
+      frame.style.maxWidth = ""; frame.style.maxHeight = "";
+      $("render-size").textContent = "yerel";
+      $("engine-status").textContent = "Çizim alanı: sınırsız";
+    } else {
+      frame.style.width = p.width + "px";
+      frame.style.height = p.height + "px";
+      frame.style.maxWidth = "100%"; frame.style.maxHeight = "100%";
+      $("render-size").textContent = `${p.width} × ${p.height}`;
+      $("engine-status").textContent = `Çizim alanı: en fazla ${p.height}p`;
+    }
+    $("engine-status").classList.add("ready");
+    $("aa-status").textContent = p.height ? "Çizim çözünürlüğü profille sınırlı" : "Çizim çözünürlüğü yerel";
+    $("power-label").textContent = `${p.name} · çizim alanı`;
+  }
 
   function syncRadios() {
     document.querySelectorAll('[name="power-profile"]').forEach(input => {input.checked=input.value===current.profile;});
@@ -66,6 +91,7 @@
       if(frame.getAttribute("src")==="about:blank") return;
       clearTimeout(timeout);frame.classList.add("on");$("veil").hidden=true;
       if(adapter) tell("profile",{profile:current.profile});
+      if(sized) applySizeProfile(current.profile);
     };
     let finalSrc = resolveGameSrc(src);
     frame.src = finalSrc;
@@ -101,11 +127,12 @@
   document.addEventListener("pointerdown",event => {if(!$("power-panel").hidden && !event.target.closest("#power-panel,#power")) panel(false);});
   addEventListener("keydown",event => {if(event.key==="Escape"&&!$("power-panel").hidden){event.preventDefault();panel(false);}});
   document.querySelectorAll('[name="power-profile"]').forEach(input => input.addEventListener("change",() => {
-    if(!profiles[input.value]||!adapter)return;
+    if(!profiles[input.value]||!canPower)return;
     current.profile=input.value;
     try {localStorage.setItem(powerConfig.storageKey,input.value);} catch(_){}
-    tell("profile",{profile:input.value});
-    if(!current.ready) $("power-label").textContent=`${profiles[input.value].name} · hazırlanıyor`;
+    if (adapter) tell("profile",{profile:input.value});
+    if (sized) applySizeProfile(input.value);
+    if(!adapter||!current.ready) $("power-label").textContent=`${profiles[input.value].name} · ${sized?"çizim alanı":"hazırlanıyor"}`;
   }));
   $("pause-game").addEventListener("click",() => tell(current.paused?"resume":"pause"));
   $("reload").addEventListener("click",() => {
