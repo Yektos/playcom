@@ -18,14 +18,8 @@ const K = { gb:"GB", gba:"GBA", gc:"GameCube", genesis:"Mega Drive", n64:"N64", 
             ps1:"PS1", ps2:"PS2", ps3:"PS3", psp:"PSP", xbox:"Xbox", other:"Diğer" };
 const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"");
 
-/* hafif modda daha küçük kapaklar */
-function coverSrc(url){
-  if (!url) return url;
-  /* HD 5500 ısınmasın: kapaklar her zaman küçük variant */
-  url = url.replace(/t_cover_big/g, "t_thumb");
-  url = url.replace(/library_600x900(_2x)?\.jpg/g, "header.jpg");
-  return url;
-}
+/* kapaklara dokunma — önemli olan oyunun performansı */
+function coverSrc(url){ return url; }
 
 function coverHTML(g, cls=""){
   const alt = esc(g.n);
@@ -127,8 +121,8 @@ async function openSheet(slug){
   if (POWER_GAMES[g.s]) {
     const pt = POWER_GAMES[g.s].passthrough;
     stats.push(pt
-      ? `<span class="sheet-power">★ İlk paket · Serin profil çizim alanını 480p'ye düşürür</span>`
-      : `<span class="sheet-power">✓ Oyun içi serin profil · 30 FPS / 480p hedefi</span>`);
+      ? `<span class="sheet-power">★ İlk paket · Serin profil 40–50 FPS · 480–720p</span>`
+      : `<span class="sheet-power">✓ Oyun içi serin profil · 40–50 FPS · 480–720p</span>`);
   }
   if (g.p) stats.push(`<span><b>${g.p.toLocaleString("tr-TR")}</b> popülerlik</span>`);
   $("#sheet-stats").innerHTML = stats.join("");

@@ -36,8 +36,8 @@
     }
   };
   const profiles = {
-    cool:{name:"Serin",fps:30,height:480,width:854,description:"30 FPS hedefi · en fazla 480p. Eski cihazlar için önerilen."},
-    balanced:{name:"Dengeli",fps:60,height:720,width:1280,description:"60 FPS hedefi · en fazla 720p. Daha akıcı, daha fazla yük."},
+    cool:{name:"Serin",fps:45,height:540,width:960,description:"40–50 FPS hedefi · 480p–720p arası. Eski cihazlar için önerilen."},
+    balanced:{name:"Dengeli",fps:50,height:720,width:1280,description:"50 FPS hedefi · 720p. Akıcı ve dengeli."},
     native:{name:"Sınırsız",fps:0,height:0,width:0,description:"Motorun kare hızı ve ekran çözünürlüğü. Daha fazla ısınabilir."}
   };
   window.COMPLAY_POWER = Object.freeze({games, profiles, storageKey:"playcom-game-power-v1", version:1});

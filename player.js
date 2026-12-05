@@ -38,10 +38,8 @@
   syncRadios();
 
   function applySizeProfile(profile) {
-    let p = profiles[profile];
+    const p = profiles[profile];
     if (!p || !frame) return;
-    /* Eski PC: 480p bile ağırsa bir kademe daha düş */
-    if (weakPC && p.height === 480) p = {width:640, height:360, name:p.name, fps:p.fps, description:p.description};
     if (!p.height) {
       frame.style.width = "100%"; frame.style.height = "100%";
       frame.style.maxWidth = ""; frame.style.maxHeight = "";
@@ -224,7 +222,7 @@
       document.title=game.n+" — playcom";$("name").textContent=game.n;
       $("veil-name").textContent=game.n+" yükleniyor…";
       if(game.o){$("plat").textContent=PLAT[game.o]||game.o;$("plat").hidden=false;}
-      if(game.c){const image=$("cover");image.src=game.c.replace(/t_cover_big/g,"t_thumb").replace(/library_600x900(_2x)?\.jpg/g,"header.jpg");image.hidden=false;image.onerror=()=>{image.hidden=true;};}
+      if(game.c){const image=$("cover");image.src=game.c;image.hidden=false;image.onerror=()=>{image.hidden=true;};}
     } catch(_) {}
   }
   init();
