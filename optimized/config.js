@@ -1,6 +1,11 @@
 /* Static, allow-listed engine builds. No large game binaries are hosted here. */
 (() => {
   const games = {
+    "need-for-speed-most-wanted-online": {
+      key:"nfsmwo", name:"Need for Speed: Most Wanted Online", company:"PlakMP", version:"1.0",
+      passthrough:true,
+      original:"https://web.nfsmwo.com/"
+    },
     "a-difficult-game-about-climbing": {
       key:"climbing", name:"A Difficult Game About Climbing", company:"Pontypants", version:"1.2.61",
       base:"https://cdn.jsdelivr.net/gh/web-ports/adgac@main/",
@@ -35,5 +40,5 @@
     balanced:{name:"Dengeli",fps:60,height:720,width:1280,description:"60 FPS hedefi · en fazla 720p. Daha akıcı, daha fazla yük."},
     native:{name:"Sınırsız",fps:0,height:0,width:0,description:"Motorun kare hızı ve ekran çözünürlüğü. Daha fazla ısınabilir."}
   };
-  window.COMPLAY_POWER = Object.freeze({games, profiles, storageKey:"complay-game-power-v1", version:1});
+  window.COMPLAY_POWER = Object.freeze({games, profiles, storageKey:"playcom-game-power-v1", version:1});
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d12">
-<title>Oynatılıyor — complay</title>
+<title>Oynatılıyor — playcom</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="player.css">
 <script defer src="optimized/config.js"></script>
@@ -12,12 +12,12 @@
 
 <script>
 (function(){
-  var KEY="complay-auth";
+  var KEY="playcom-auth";
   try{ if(sessionStorage.getItem(KEY)==="1") return; }catch(e){}
-  var PASS="gizli123";
+  var PASS="playcom25";
   var box=document.createElement("div");
   box.id="gate";
-  box.innerHTML='<div class="gate-card"><h1>complay</h1><p>Bu alan yalnızca davetliler içindir.</p><input type="password" id="gate-pw" placeholder="Şifre" autocomplete="current-password"><button id="gate-go">Giriş</button><div id="gate-err" hidden>Şifre yanlış</div></div>';
+  box.innerHTML='<div class="gate-card"><h1>playcom</h1><p>Bu alan yalnızca davetliler içindir.</p><input type="password" id="gate-pw" placeholder="Şifre" autocomplete="current-password"><button id="gate-go">Giriş</button><div id="gate-err" hidden>Şifre yanlış</div></div>';
   document.addEventListener("DOMContentLoaded",function(){
     document.body.prepend(box);
     function ok(){ try{sessionStorage.setItem(KEY,"1");}catch(e){} box.remove(); }
@@ -66,7 +66,7 @@
     <ul class="features"><li><span aria-hidden="true">✓</span><span id="aa-status">MSAA kapatılacak</span></li><li><span aria-hidden="true">✓</span>Sekme arka planda duraklatılır</li><li><span aria-hidden="true">✓</span>Ayarlar oyun yeniden yüklenmeden değişir</li></ul>
     <p class="panel-foot">30 FPS bir hedeftir, garanti değildir. FPS motor döngüsünden ölçülür; sıcaklık sensörü okunmaz. Sınırsız profil ısınmayı artırabilir.</p>
   </div>
-  <div class="unsupported" id="power-unsupported" hidden><p>Bu oyuna motor düzeyinde serin profil henüz eklenmedi. Katalogdaki hafif mod oyunun grafik ayarlarını değiştirmez.</p><a href="index.html?power=1">Serin profilli PC oyunlarını göster <span aria-hidden="true">↗</span></a></div>
+  <div class="unsupported" id="power-unsupported" hidden><p>Bu oyuna motor düzeyinde serin profil henüz eklenmedi. Serin profilli oyunlar katalogda rozetle işaretli.</p><a href="index.html?power=1">Serin profilli PC oyunlarını göster <span aria-hidden="true">↗</span></a></div>
 </aside>
 <main class="stage" id="stage">
   <iframe class="game" id="frame" title="Oyun" allowfullscreen allow="fullscreen; gamepad; autoplay; clipboard-write; keyboard-map; accelerometer; gyroscope; web-share; storage-access" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-storage-access-by-user-activation allow-orientation-lock allow-presentation" referrerpolicy="strict-origin-when-cross-origin"></iframe>

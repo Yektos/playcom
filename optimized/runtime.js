@@ -1,4 +1,4 @@
-/* complay Unity adapter: real render-size + engine scheduler controls.
+/* playcom Unity adapter: real render-size + engine scheduler controls.
  * Intentionally no global requestAnimationFrame/setTimeout overrides.
  */
 (() => {
@@ -19,7 +19,7 @@
   } catch (_) {}
 
   function send(type, extra = {}) {
-    if (window.parent !== window) window.parent.postMessage({source:"complay-power",type,...state,...extra},location.origin);
+    if (window.parent !== window) window.parent.postMessage({source:"playcom-power",type,...state,...extra},location.origin);
   }
   function profile() { return config.profiles[state.profile]; }
   function updateHint() {
@@ -99,11 +99,11 @@
     $("load-note").textContent = "Kaynak CDN yanıt vermemiş, bağlantı kesilmiş veya bu cihazın belleği yetersiz kalmış olabilir. Tekrar deneyebilirsin.";
     $("retry").hidden = false;
     send("error",{message:"Oyun başlatılamadı"});
-    console.error("complay game load:",error);
+    console.error("playcom game load:",error);
   }
   if (!game) { $("game-name").textContent = "Oyun bulunamadı"; failure(new Error("Unknown game")); return; }
   $("game-name").textContent = game.name;
-  document.title = game.name + " — complay";
+  document.title = game.name + " — playcom";
   if (game.downloadMB) $("load-note").textContent = `İlk açılışta yaklaşık ${game.downloadMB} MB oyun dosyası indirilir. Düşük çözünürlük dosya boyutunu küçültmez. İndirme eşzamanlılığı: 2.`;
   $("retry").addEventListener("click",() => location.reload());
   $("resume").addEventListener("click",resume);
@@ -114,7 +114,7 @@
   });
   addEventListener("pagehide",() => abort.abort(),{once:true});
   addEventListener("message",event => {
-    if(event.source !== window.parent || event.origin !== location.origin || event.data?.source !== "complay-player") return;
+    if(event.source !== window.parent || event.origin !== location.origin || event.data?.source !== "playcom-player") return;
     const message = event.data;
     if (message.type === "profile") setProfile(message.profile);
     if (message.type === "pause") pause();

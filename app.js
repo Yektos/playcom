@@ -1,10 +1,10 @@
-/* complay — bağımsız, hafif oyun kütüphanesi */
+/* playcom — bağımsız, hafif oyun kütüphanesi */
 (() => {
 "use strict";
 
 const $ = s => document.querySelector(s);
-const isLite = () => document.documentElement.classList.contains("lite");
-const pageSize = () => isLite() ? 30 : 60;
+const isLite = () => false; /* ⚡ katalog modu kaldırıldı */
+const pageSize = () => 60;
 
 const POWER_GAMES = window.COMPLAY_POWER.games;
 const state = { q:"", plat:"", tag:"", sort:"pop", shown:pageSize(), power:new URLSearchParams(location.search).get("power") === "1" };
@@ -93,7 +93,7 @@ function cardHTML(g,i){
 function render(){
   const list = filtered();
   $("#power-filter").setAttribute("aria-pressed", String(state.power));
-  $("#power-filter-label").textContent = state.power ? "Tüm oyunları göster" : "4 oyunu göster";
+  $("#power-filter-label").textContent = state.power ? "Tüm oyunları göster" : `${Object.keys(POWER_GAMES).length} oyunu göster`;
   $("#active-power").hidden = !state.power;
   const grid = $("#grid");
   $("#count").textContent = list.length
@@ -122,7 +122,12 @@ async function openSheet(slug){
   if (g.rn) stats.push(`<b style="color:#ffc857">★ ${g.r.toFixed(1)}</b> <span>(${g.rn} oy)</span>`);
   stats.push(`<span>${esc(PLAT[g.o]||g.o||"")}</span>`);
   if (g.k && g.o==="console") stats.push(`<span>${esc(K[g.k]||g.k)}</span>`);
-  if (POWER_GAMES[g.s]) stats.push(`<span class="sheet-power">✓ Oyun içi serin profil · 30 FPS / 480p hedefi</span>`);
+  if (POWER_GAMES[g.s]) {
+    const pt = POWER_GAMES[g.s].passthrough;
+    stats.push(pt
+      ? `<span class="sheet-power">★ İlk paket · motor profili bu oyunda sınırlı</span>`
+      : `<span class="sheet-power">✓ Oyun içi serin profil · 30 FPS / 480p hedefi</span>`);
+  }
   if (g.p) stats.push(`<span><b>${g.p.toLocaleString("tr-TR")}</b> popülerlik</span>`);
   $("#sheet-stats").innerHTML = stats.join("");
   $("#sheet-play").href = PLAY(g.s);
@@ -202,28 +207,6 @@ function setPowerFilter(on){
 }
 $("#power-filter").addEventListener("click",()=>setPowerFilter(!state.power));
 $("#clear-power").addEventListener("click",()=>setPowerFilter(false));
-
-/* ---------- hafif mod anahtarı ---------- */
-function syncLiteBtn(){
-  const on = document.documentElement.classList.contains("lite");
-  const btn = $("#lite-btn");
-  if (btn) {
-    btn.classList.toggle("on", on);
-    btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.title = on ? "Katalog hafif modu açık — oyun grafiklerini değiştirmez" : "Katalog hafif modu kapalı — oyun grafiklerini değiştirmez";
-  }
-}
-function setLite(on){
-  document.documentElement.classList.toggle("lite", on);
-  try { localStorage.setItem("complay-lite", on ? "1" : "0"); } catch {}
-  syncLiteBtn();
-  state.shown = pageSize();
-  render();
-}
-$("#lite-btn").addEventListener("click", () => {
-  setLite(!document.documentElement.classList.contains("lite"));
-});
-syncLiteBtn();
 
 /* ---------- boot ---------- */
 fetch("games.json")

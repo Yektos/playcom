@@ -1,4 +1,4 @@
-/* complay player — only confirmed engine adapters get power controls. */
+/* playcom player — only confirmed engine adapters get power controls. */
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -7,24 +7,29 @@
   let slug = "";
   try {slug=decodeURIComponent((location.pathname.match(/^\/play\/(.+?)\/?$/)||[])[1]||"");}catch(_){}
   if (!slug) slug = new URLSearchParams(location.search).get("s") || "";
-  const adapter = powerConfig.games[slug];
+  const entry = powerConfig.games[slug];
+  const adapter = entry && !entry.passthrough ? entry : null;
+  const listed = !!entry;
   const PLAT = {web:"Web",pc:"PC",console:"Konsol",fan:"Fan"};
   const frame = $("frame");
   let src = null, current = {ready:false,paused:false,profile:"cool"}, timeout = null, toastTimer = null;
   try {const saved=localStorage.getItem(powerConfig.storageKey);if(profiles[saved])current.profile=saved;} catch(_){}
   $("power-supported").hidden = !adapter;
   $("power-unsupported").hidden = !!adapter;
+  if (!adapter && listed && entry.passthrough) {
+    $("power-unsupported").querySelector("p").textContent = `${entry.name} ilk pakete dahil, ancak motor profili bu oyunda uzaktan uygulanamıyor (Unity olmayan özel motor). Serin profil destekli Unity oyunları rozetli.`;
+  }
   $("pause-game").hidden = !adapter;
   $("power").classList.toggle("available",!!adapter);
   $("power-label").textContent = adapter ? `${profiles[current.profile].name} · hazırlanıyor` : "Profil bilgisi";
-  if (adapter) $("power-intro").textContent = "Bu ayarlar menüyü değil, oyunun gerçek çizim çözünürlüğünü ve motor döngüsünü değiştirir. Tercihin bu dört PC oyununda hatırlanır.";
+  if (adapter) $("power-intro").textContent = "Bu ayarlar menüyü değil, oyunun gerçek çizim çözünürlüğünü ve motor döngüsünü değiştirir. Tercihin bu PC oyunlarında hatırlanır.";
   syncRadios();
 
   function syncRadios() {
     document.querySelectorAll('[name="power-profile"]').forEach(input => {input.checked=input.value===current.profile;});
   }
   function tell(type,extra={}) {
-    if(adapter && frame.contentWindow) frame.contentWindow.postMessage({source:"complay-player",type,...extra},location.origin);
+    if(adapter && frame.contentWindow) frame.contentWindow.postMessage({source:"playcom-player",type,...extra},location.origin);
   }
   function panel(open) {
     $("power-panel").hidden=!open;
@@ -63,13 +68,6 @@
       if(adapter) tell("profile",{profile:current.profile});
     };
     let finalSrc = resolveGameSrc(src);
-    /* Hafif mod (⚡) + Netlify: dış kaynakları optimizasyon proxy'sinden geçir. */
-    try {
-      if (!finalSrc.startsWith("/") && document.documentElement.classList.contains("lite") && location.hostname.endsWith(".netlify.app")) {
-        const u = new URL(finalSrc, location.origin);
-        if (/^https?:$/.test(u.protocol)) finalSrc = "/px/" + u.host + u.pathname + u.search;
-      }
-    } catch (_) {}
     frame.src = finalSrc;
     timeout=setTimeout(() => failed("Oyun kaynağı yanıt vermedi","Bağlantını kontrol edip yeniden deneyebilirsin. Ağır oyunlarda ilk açılış uzun sürebilir."),45000);
   }
@@ -90,7 +88,7 @@
   }
 
   addEventListener("message",event => {
-    if(!adapter || event.source!==frame.contentWindow || event.origin!==location.origin || event.data?.source!=="complay-power") return;
+    if(!adapter || event.source!==frame.contentWindow || event.origin!==location.origin || event.data?.source!=="playcom-power") return;
     update(event.data);
     if(event.data.type==="error") {
       $("engine-status").textContent="Oyun motoru başlatılamadı";
@@ -159,7 +157,7 @@
 
   async function init() {
     if(!slug)return failed("Oyun bulunamadı","Kütüphaneden bir oyun seç.");
-    $("name").textContent=adapter?.name || slug.replaceAll("-"," ");
+    $("name").textContent=adapter?.name || entry?.name || slug.replaceAll("-"," ");
     $("veil-name").textContent=$("name").textContent+" yükleniyor…";
     try {
       const response=await fetch(SITE_BASE+"playmap.json");
@@ -174,7 +172,7 @@
       const games=await fetch(SITE_BASE+"games.json").then(r=>r.json());
       const game=games.find(g=>g.s===slug);
       if(!game)return;
-      document.title=game.n+" — complay";$("name").textContent=game.n;
+      document.title=game.n+" — playcom";$("name").textContent=game.n;
       $("veil-name").textContent=game.n+" yükleniyor…";
       if(game.o){$("plat").textContent=PLAT[game.o]||game.o;$("plat").hidden=false;}
       if(game.c){const image=$("cover");image.src=game.c.replace(/t_cover_big/g,"t_thumb").replace(/library_600x900(_2x)?\.jpg/g,"header.jpg");image.hidden=false;image.onerror=()=>{image.hidden=true;};}
