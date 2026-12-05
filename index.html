@@ -14,6 +14,28 @@
 <link rel="stylesheet" href="style.css">
 <script>
 
+
+<script>
+/* Eski PC algılama — boyamadan önce */
+(function(){
+  var d=document.documentElement, weak=false;
+  try{
+    var c=document.createElement("canvas");
+    var gl=c.getContext("webgl")||c.getContext("experimental-webgl");
+    if(gl){
+      var ext=gl.getExtension("WEBGL_debug_renderer_info");
+      var r=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):"";
+      if(/Intel.*(HD|Iris)|Intel\(R\) HD|PowerVR|Adreno [1-5]|Mali-[4-6]|llvmpipe|SwiftShader|Radeon HD/i.test(r)) weak=true;
+      var lose=gl.getExtension("WEBGL_lose_context"); if(lose) lose.loseContext();
+    }
+  }catch(e){}
+  if((navigator.hardwareConcurrency||8)<=4) weak=true;
+  if((navigator.deviceMemory||8)<=4) weak=true;
+  try{ if(localStorage.getItem("playcom-perf")==="full") weak=false; }catch(e){}
+  if(weak){ d.classList.add("weak"); try{localStorage.setItem("playcom-weak","1");}catch(e){} }
+  else { try{localStorage.removeItem("playcom-weak");}catch(e){} }
+})();
+</script>
 <script>
 (function(){
   var KEY="playcom-auth";
@@ -45,6 +67,8 @@
 </style>
 </head>
 <body>
+
+<div class="weak-bar" id="weak-bar" role="status">⚡ Eski PC algıldı — performans modu açık: küçük kapaklar, animasyonsuz arayüz, oyunlarda Serin profil.<button type="button" id="weak-full">Yine de tam performans</button></div>
 
 <header class="top">
   <a class="brand" href="./">

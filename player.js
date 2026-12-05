@@ -15,7 +15,14 @@
   const PLAT = {web:"Web",pc:"PC",console:"Konsol",fan:"Fan"};
   const frame = $("frame");
   let src = null, current = {ready:false,paused:false,profile:"cool"}, timeout = null, toastTimer = null;
-  try {const saved=localStorage.getItem(powerConfig.storageKey);if(profiles[saved])current.profile=saved;} catch(_){}
+  const weakPC = document.documentElement.classList.contains("weak");
+  try {
+    const saved=localStorage.getItem(powerConfig.storageKey);
+    /* Eski PC'de kayıtlı olsa bile Serin dışına çıkma (native/balanced → cool) */
+    if(saved && profiles[saved] && !(weakPC && saved!=="cool")) current.profile=saved;
+    else if(weakPC) current.profile="cool";
+  } catch(_){}
+  if (weakPC) { try {localStorage.setItem(powerConfig.storageKey,"cool");} catch(_){} }
   $("power-supported").hidden = !canPower;
   $("power-unsupported").hidden = !!canPower;
   if (sized) {
@@ -31,8 +38,10 @@
   syncRadios();
 
   function applySizeProfile(profile) {
-    const p = profiles[profile];
+    let p = profiles[profile];
     if (!p || !frame) return;
+    /* Eski PC: 480p bile ağırsa bir kademe daha düş */
+    if (weakPC && p.height === 480) p = {width:640, height:360, name:p.name, fps:p.fps, description:p.description};
     if (!p.height) {
       frame.style.width = "100%"; frame.style.height = "100%";
       frame.style.maxWidth = ""; frame.style.maxHeight = "";
@@ -100,6 +109,13 @@
       } catch(_){}
     };
     let finalSrc = resolveGameSrc(src);
+    /* PS2.playtab CSP ile iframe'i yasaklıyor — tam sayfada aç, oyun çalışsın */
+    if (src.startsWith("/ps2/") || finalSrc.includes("ps2.playtab.fun")) {
+      $("veil").hidden = true;
+      message("Konsol oyunu açılıyor… (site kısıtı nedeniyle tam sayfa)");
+      setTimeout(() => { location.href = finalSrc; }, 350);
+      return;
+    }
     frame.src = finalSrc;
     timeout=setTimeout(() => failed("Oyun kaynağı yanıt vermedi","Bağlantını kontrol edip yeniden deneyebilirsin. Ağır oyunlarda ilk açılış uzun sürebilir."),45000);
   }

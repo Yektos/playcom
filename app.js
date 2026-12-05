@@ -4,7 +4,8 @@
 
 const $ = s => document.querySelector(s);
 const isLite = () => false; /* ⚡ katalog modu kaldırıldı */
-const pageSize = () => 60;
+const isWeak = () => document.documentElement.classList.contains("weak");
+const pageSize = () => isWeak() ? 24 : 60;
 
 const POWER_GAMES = window.COMPLAY_POWER.games;
 const state = { q:"", plat:"", tag:"", sort:"pop", shown:pageSize(), power:new URLSearchParams(location.search).get("power") === "1" };
@@ -193,6 +194,15 @@ $("#reset").addEventListener("click", () => {
   [...$("#plat-chips").children].forEach((c,i)=>c.classList.toggle("on", i===0));
   [...$("#tag-chips").children].forEach(c=>c.classList.remove("on"));
   render();
+});
+
+/* ---------- eski PC: tam performansa geç ---------- */
+const weakBtn=$("#weak-full");
+if(weakBtn) weakBtn.addEventListener("click",()=>{
+  try{localStorage.setItem("playcom-perf","full");}catch(_){}
+  document.documentElement.classList.remove("weak");
+  const bar=$("#weak-bar"); if(bar) bar.remove();
+  state.shown=pageSize(); render();
 });
 
 /* ---------- son oynananlar ---------- */
