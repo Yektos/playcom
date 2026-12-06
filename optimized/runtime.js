@@ -14,6 +14,8 @@
   let instance = null, module = null, ticks = 0, lastSample = performance.now();
   let resumeAfterLoad = false;
   let pauseHidden = true;
+  let lastInputAt = performance.now();
+  let idleLimited = false;
   try {
     const saved = localStorage.getItem(config.storageKey);
     if (config.profiles[saved]) state.profile = saved;
@@ -23,6 +25,13 @@
     if (window.parent !== window) window.parent.postMessage({source:"complay-power",type,...state,...extra},location.origin);
   }
   function profile() { return config.profiles[state.profile]; }
+  function pokeInput() {
+    lastInputAt = performance.now();
+    if (idleLimited && module && state.ready && !state.paused) {
+      idleLimited = false;
+      module.complaySetFrameLimit(profile().fps);
+    }
+  }
   function updateHint() {
     const p = profile();
     $("power-hint").textContent = p.fps ? `${p.fps} FPS / ${p.height}p hedefi` : "Motorun varsayılan hızı";
@@ -52,7 +61,7 @@
     state.profile = next;
     try { localStorage.setItem(config.storageKey,next); } catch (_) {}
     updateHint();
-    state.fps = null; ticks = 0; lastSample = performance.now();
+    state.fps = null; ticks = 0; lastSample = performance.now(); idleLimited = false;
     if (module && module.complaySetFrameLimit) module.complaySetFrameLimit(profile().fps);
     resize();
     send("status");
@@ -92,6 +101,21 @@
       state.width = canvas.width; state.height = canvas.height;
       ticks = 0; lastSample = now;
       if (state.ready) send("status");
+      // Idle scene: stop producing frames nobody interacts with.
+      try {
+        const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+        if (pads.some(pad => pad && pad.buttons.some(button => button.pressed))) lastInputAt = now;
+      } catch (_) {}
+      if (state.ready && !state.paused && module && module.complaySetFrameLimit) {
+        const targetFps = profile().fps;
+        if (targetFps > 30 && now - lastInputAt >= 3000 && !idleLimited) {
+          idleLimited = true;
+          module.complaySetFrameLimit(30);
+        } else if (idleLimited && now - lastInputAt < 3000) {
+          idleLimited = false;
+          module.complaySetFrameLimit(targetFps);
+        }
+      }
     }
   }
   function failure(error) {
@@ -110,6 +134,7 @@
   if (game.downloadMB) $("load-note").textContent = `İlk açılışta yaklaşık ${game.downloadMB} MB oyun dosyası indirilir. Düşük çözünürlük dosya boyutunu küçültmez. İndirme eşzamanlılığı: 2.`;
   $("retry").addEventListener("click",() => location.reload());
   $("resume").addEventListener("click",resume);
+  ["keydown","pointerdown","touchstart","mousedown","wheel"].forEach(type => addEventListener(type, pokeInput, {passive:true}));
   addEventListener("resize",resize);
   document.addEventListener("visibilitychange",() => {
     if(document.hidden && pauseHidden) pause("hidden");
