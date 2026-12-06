@@ -13,6 +13,7 @@
   const state = {slug,ready:false,paused:false,profile:"cool",fps:null,width:854,height:480,antialias:false,stage:"loading",files:0,totalFiles:0};
   let instance = null, module = null, ticks = 0, lastSample = performance.now();
   let resumeAfterLoad = false;
+  let pauseHidden = true;
   try {
     const saved = localStorage.getItem(config.storageKey);
     if (config.profiles[saved]) state.profile = saved;
@@ -109,13 +110,14 @@
   $("resume").addEventListener("click",resume);
   addEventListener("resize",resize);
   document.addEventListener("visibilitychange",() => {
-    if(document.hidden) pause("hidden");
+    if(document.hidden && pauseHidden) pause("hidden");
     else pump();
   });
   addEventListener("pagehide",() => abort.abort(),{once:true});
   addEventListener("message",event => {
     if(event.source !== window.parent || event.origin !== location.origin || event.data?.source !== "complay-player") return;
     const message = event.data;
+    if (message.type === "preferences" && typeof message.pauseHidden === "boolean") pauseHidden = message.pauseHidden;
     if (message.type === "profile") setProfile(message.profile);
     if (message.type === "pause") pause();
     if (message.type === "resume") resume();
@@ -210,11 +212,11 @@
     // Release assembled download references once Unity has consumed them.
     blobs.forEach(url => URL.revokeObjectURL(url));blobs.length=0;
     send("ready");
-    if(document.hidden || resumeAfterLoad) pause(document.hidden ? "hidden" : "manual");
+    if((document.hidden && pauseHidden) || resumeAfterLoad) pause(document.hidden ? "hidden" : "manual");
   }
   // Do not automatically allocate a >650 MB game on a low-memory device.
   // Render scaling cannot shrink the game's compiled code or resident assets.
-  if ((navigator.deviceMemory || 8) <= 4 && game.downloadMB >= 650) {
+  if (((navigator.deviceMemory || 8) <= 4 || state.profile === "cool") && game.downloadMB >= 650) {
     state.stage = "needs-consent";
     $("load-stage").textContent = "Bu oyun düşük RAM'li cihazlar için çok ağır olabilir.";
     $("load-files").textContent = `Yaklaşık ${game.downloadMB} MB indirme`;
