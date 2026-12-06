@@ -10,7 +10,7 @@
   const canvas = $("unity-canvas");
   const abort = new AbortController();
   const blobs = [];
-  const state = {slug,ready:false,paused:false,profile:"cool",fps:null,width:1280,height:720,antialias:false,stage:"loading",files:0,totalFiles:0};
+  const state = {slug,ready:false,paused:false,profile:"cool",fps:null,width:1066,height:600,antialias:false,stage:"loading",files:0,totalFiles:0};
   let instance = null, module = null, ticks = 0, lastSample = performance.now();
   let resumeAfterLoad = false;
   let pauseHidden = true;
@@ -37,6 +37,8 @@
   }
   function resize() {
     const size = dimensions();
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
     if (canvas.width !== size.width || canvas.height !== size.height) {
       if (module && module.setCanvasSize) module.setCanvasSize(size.width,size.height);
       else { canvas.width = size.width; canvas.height = size.height; }

@@ -31,7 +31,7 @@
     }
   };
   const profiles = {
-    cool:{name:"Serin",fps:50,height:720,width:1280,description:"50 FPS hedefi · en fazla 720p. Grafik korunur, arayüz hafifletilir. Zayıf cihazlar için önerilen."},
+    cool:{name:"Serin",fps:50,height:600,width:1066,description:"50 FPS hedefi · 600p (480p-720p arası, 720p’ye yakın). Tam ekranı kaplar, kalite korunur. Zayıf cihazlar için önerilen."},
     balanced:{name:"Dengeli",fps:60,height:720,width:1280,description:"60 FPS hedefi · en fazla 720p. Daha akıcı, daha fazla yük."},
     native:{name:"Sınırsız",fps:0,height:0,width:0,description:"Motorun kare hızı ve ekran çözünürlüğü. Daha fazla ısınabilir."}
   };
