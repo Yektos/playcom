@@ -10,7 +10,7 @@
   const canvas = $("unity-canvas");
   const abort = new AbortController();
   const blobs = [];
-  const state = {slug,ready:false,paused:false,profile:"cool",fps:null,width:854,height:480,antialias:false,stage:"loading",files:0,totalFiles:0};
+  const state = {slug,ready:false,paused:false,profile:"cool",fps:null,width:1280,height:720,antialias:false,stage:"loading",files:0,totalFiles:0};
   let instance = null, module = null, ticks = 0, lastSample = performance.now();
   let resumeAfterLoad = false;
   let pauseHidden = true;
