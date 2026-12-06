@@ -132,7 +132,7 @@
   const nativeContext = canvas.getContext.bind(canvas);
   canvas.getContext = function(type,attributes) {
     if (/^(webgl2?|experimental-webgl)$/.test(type)) {
-      return nativeContext(type,{...attributes,antialias:false,preserveDrawingBuffer:false,powerPreference:"low-power"});
+      return nativeContext(type,{...attributes,antialias:false,preserveDrawingBuffer:false,powerPreference:"low-power",alpha:false});
     }
     return nativeContext(type,attributes);
   };
@@ -193,7 +193,7 @@
       streamingAssetsUrl:new URL("StreamingAssets",game.base).href,
       companyName:game.company,productName:game.product || game.name,productVersion:game.version,
       matchWebGLToCanvasSize:false,devicePixelRatio:1,
-      webglContextAttributes:{antialias:false,preserveDrawingBuffer:false,powerPreference:1},
+      webglContextAttributes:{antialias:false,preserveDrawingBuffer:false,powerPreference:1,alpha:false},
       complayFrameLimit:profile().fps,
       postMainLoop:sample,
       showBanner:(text,type) => {if(type === "error") {$("load-stage").textContent="Oyun motoru hata bildirdi."; console.error(text);}},
