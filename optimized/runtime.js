@@ -16,6 +16,7 @@
   let pauseHidden = true;
   let lastInputAt = performance.now();
   let idleLimited = false;
+  let refreshHz = 60;
   try {
     const saved = localStorage.getItem(config.storageKey);
     if (config.profiles[saved]) state.profile = saved;
@@ -32,6 +33,26 @@
       module.complaySetFrameLimit(profile().fps);
     }
   }
+  function measureRefresh() {
+    let last = performance.now();
+    const start = last;
+    const deltas = [];
+    function tick(now) {
+      const delta = now - last;
+      last = now;
+      if (delta > 0 && delta < 50) deltas.push(delta);
+      if (now - start < 600 && deltas.length < 90) { requestAnimationFrame(tick); return; }
+      if (deltas.length < 10) return;
+      deltas.sort((a, b) => a - b);
+      const measured = 1000 / deltas[Math.floor(deltas.length / 2)];
+      const common = [30, 50, 60, 75, 90, 120, 144, 165, 240];
+      let best = common[0], bestDiff = Infinity;
+      for (const hz of common) { const diff = Math.abs(hz - measured); if (diff < bestDiff) { bestDiff = diff; best = hz; } }
+      refreshHz = bestDiff / measured < 0.12 ? best : Math.round(measured);
+    }
+    requestAnimationFrame(tick);
+  }
+  measureRefresh();
   function updateHint() {
     const p = profile();
     $("power-hint").textContent = p.fps ? `${p.fps} FPS / ${p.height}p hedefi` : "Motorun varsayılan hızı";
@@ -108,9 +129,10 @@
       } catch (_) {}
       if (state.ready && !state.paused && module && module.complaySetFrameLimit) {
         const targetFps = profile().fps;
-        if (targetFps > 30 && now - lastInputAt >= 3000 && !idleLimited) {
+        const idleTarget = targetFps > 0 ? Math.min(targetFps, Math.round((refreshHz / Math.ceil(refreshHz / 40)) * 10) / 10) : 0;
+        if (idleTarget > 0 && idleTarget < targetFps && now - lastInputAt >= 3000 && !idleLimited) {
           idleLimited = true;
-          module.complaySetFrameLimit(30);
+          module.complaySetFrameLimit(idleTarget);
         } else if (idleLimited && now - lastInputAt < 3000) {
           idleLimited = false;
           module.complaySetFrameLimit(targetFps);
