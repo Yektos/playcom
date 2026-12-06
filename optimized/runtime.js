@@ -123,13 +123,14 @@
       ticks = 0; lastSample = now;
       if (state.ready) send("status");
       // Idle scene: stop producing frames nobody interacts with.
+      // 60Hz displays keep the requested 50 FPS instead of dropping to 30.
       try {
         const pads = navigator.getGamepads ? navigator.getGamepads() : [];
         if (pads.some(pad => pad && pad.buttons.some(button => button.pressed))) lastInputAt = now;
       } catch (_) {}
       if (state.ready && !state.paused && module && module.complaySetFrameLimit) {
         const targetFps = profile().fps;
-        const idleTarget = targetFps > 0 ? Math.min(targetFps, Math.round((refreshHz / Math.ceil(refreshHz / 40)) * 10) / 10) : 0;
+        const idleTarget = targetFps > 0 ? Math.min(targetFps, refreshHz === 60 ? 50 : Math.round((refreshHz / Math.ceil(refreshHz / 50)) * 10) / 10) : 0;
         if (idleTarget > 0 && idleTarget < targetFps && now - lastInputAt >= 3000 && !idleLimited) {
           idleLimited = true;
           module.complaySetFrameLimit(idleTarget);
