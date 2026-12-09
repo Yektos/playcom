@@ -35,5 +35,14 @@
     balanced:{name:"Dengeli",fps:60,height:720,width:1280,description:"60 FPS hedefi · en fazla 720p. Daha akıcı, daha fazla yük."},
     native:{name:"Sınırsız",fps:0,height:0,width:0,description:"Motorun kare hızı ve ekran çözünürlüğü. Daha fazla ısınabilir."}
   };
-  window.COMPLAY_POWER = Object.freeze({games, profiles, storageKey:"complay-game-power-v1", version:1});
+  /* APR-Web: oyun içi gerçek kare ölçümüne dayanan otomatik kalite yöneticisi.
+   * "auto" profil seçiliyken devreye girer; manuel profil seçimi onu kapatır.
+   * saveKey: öğrenilen kademe oyun bazında hatırlanır (profil seçiminden bağımsız). */
+  const apr = {
+    allowedProfiles:["auto","cool","balanced","native"],
+    saveKey:"complay-apr-level-v1",
+    minSampleMs:900,
+    blackoutMs:6000
+  };
+  window.COMPLAY_POWER = Object.freeze({games, profiles, apr, storageKey:"complay-game-power-v1", version:2});
 })();
