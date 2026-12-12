@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Site kapatıldı</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 35%, #1b1e2b 0%, #0b0c10 70%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #e8eaf0; text-align: center; padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .kutu { max-width: 560px; animation: belir 0.7s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes belir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .ikon {
+    width: 84px; height: 84px; margin: 0 auto 28px;
+    border: 2px solid #3d4152; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.02);
+  }
+  .ikon svg { width: 40px; height: 40px; stroke: #8b90a5; }
+  h1 {
+    font-size: clamp(26px, 5vw, 38px); font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 16px; color: #f2f4f8;
+  }
+  h1 span { color: #ff5a5f; }
+  p { font-size: clamp(15px, 2.4vw, 17px); line-height: 1.7; color: #9aa0b4; }
+  .cizgi {
+    width: 64px; height: 2px; margin: 30px auto 0;
+    background: linear-gradient(90deg, transparent, #3d4152, transparent);
+  }
+  .tarih { margin-top: 18px; font-size: 13px; color: #5b6070; letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+  <div class="kutu">
+    <div class="ikon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <line x1="6.5" y1="6.5" x2="17.5" y2="17.5"></line>
+      </svg>
+    </div>
+    <h1>Bu site <span>kapatıldı</span></h1>
+    <p>Playcom kalıcı olarak kapatılmıştır.<br>Artık burada hiçbir oyun veya içerik yayınlanmıyor.</p>
+    <div class="cizgi"></div>
+    <div class="tarih">Aralık 2026 · yektos.github.io/playcom</div>
+  </div>
+</body>
+</html>
